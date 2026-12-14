@@ -4,6 +4,7 @@ Use PDO;
 use App\Core\Connection;
 
 
+#[\AllowDynamicProperties]
 abstract class Model
 {
     protected PDO $db;
@@ -75,7 +76,7 @@ abstract class Model
      * $userModel->where('age', '>', 18)->where('status', '=', 'active');
      * $userModel->where('name', 'LIKE', '%john%');
      */
-    public function where(string $column, string $operator = '=', $value)
+    public function where(string $column, string $operator, $value)
     {
         $paramCount = $column . count($this->wheres);
         $this->wheres[] = "{$column} {$operator} :{$paramCount}";

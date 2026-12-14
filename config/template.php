@@ -6,7 +6,7 @@ return [
     '/@endforeach/'           => '<?php endforeach; ?>',
     '/@if\s*\((.+?)\)/'       => '<?php if ($1): ?>',
     '/@elseif\s*\((.+?)\)/'   => '<?php elseif ($1): ?>',
-    '/@else/'                 => '<?php else; ?>',
+    '/@else/'                 => '<?php else: ?>',
     '/@endif/'                => '<?php endif; ?>',
     '/@dump\s*\((.+?)\)/'     => '<?= $this->dump($1) ?>',
     '/@dd\s*\((.*)\)/'        => '<?= $this->dd($1); ?>',

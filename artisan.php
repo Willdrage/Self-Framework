@@ -1,18 +1,9 @@
 <?php
 
-require_once 'console/help.php';
+require_once __DIR__ . '/console/help.php';
+require_once __DIR__ . '/console/files.php';
 
-function createFiles($filename, $template, $type){
-    if (file_exists($filename)) {
-        showFileExistsError($filename);
-        exit;
-    }
-
-    file_put_contents($filename, $template);
-    showFileCreated($type, $filename);
-}
-
-if (!$argc == 3 || in_array($argv[1], ['help','-h','--help'])) {
+if ($argc < 2 || in_array($argv[1], ['help','-h','--help'])) {
     showGeneralHelp();
     exit;
 }
